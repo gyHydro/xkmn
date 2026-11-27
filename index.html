@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+<title>贵州学考化学模拟题（6套）</title>
+<script src="https://aisearch-task.bj.bcebos.com/static/tailwindcss-3.4.17.js"></script>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+.card{transition:all .2s;}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(24,144,255,0.15);}
+
+/* ====== 自适应缩放补充 ====== */
+html{font-size:16px;}
+@media(max-width:768px){html{font-size:15px;} .max-w-5xl{padding:0 4px;}}
+@media(max-width:480px){html{font-size:14px;} h1.text-4xl{font-size:1.6rem!important;} h2.text-2xl{font-size:1.2rem!important;}}
+
+</style>
+<style>
+/* ==================== 登录门禁 chem-login ==================== */
+body.chem-locked{overflow:hidden!important;}
+.chem-gate{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:linear-gradient(135deg,#e9f1ff 0%,#f5f9ff 45%,#fff3e6 100%);
+  font-family:'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',-apple-system,BlinkMacSystemFont,sans-serif;}
+.chem-gate-box{width:100%;max-width:410px;background:#fff;border-radius:20px;padding:36px 32px 28px;box-sizing:border-box;
+  box-shadow:0 20px 60px rgba(30,111,255,.18);text-align:center;}
+.chem-gate-ico{font-size:40px;line-height:1;margin-bottom:12px;}
+.chem-gate-box h2{margin:0 0 8px;font-size:19px;color:#1557d0;font-weight:800;line-height:1.5;}
+.chem-gate-sub{margin:0 0 22px;font-size:13px;color:#6b7280;}
+.chem-field{text-align:left;margin-bottom:14px;}
+.chem-field label{display:block;font-size:13px;color:#374151;margin-bottom:6px;font-weight:600;}
+.chem-field input{width:100%;box-sizing:border-box;padding:11px 14px;border:1.5px solid #dbe3f0;border-radius:10px;
+  font-size:15px;outline:none;transition:.2s;font-family:inherit;background:#f9fbff;color:#1f2937;}
+.chem-field input:focus{border-color:#1e6fff;background:#fff;box-shadow:0 0 0 3px rgba(30,111,255,.12);}
+.chem-err{min-height:20px;color:#ef4444;font-size:13px;text-align:left;margin-bottom:6px;}
+.chem-login-btn{width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,#1e6fff,#4b8cff);
+  color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit;letter-spacing:3px;}
+.chem-login-btn:hover{filter:brightness(1.06);box-shadow:0 8px 20px rgba(30,111,255,.32);}
+.chem-login-btn:disabled{opacity:.6;cursor:not-allowed;}
+.chem-gate-tip{margin:16px 0 0;font-size:12px;color:#9ca3af;}
+.chem-userbar{position:fixed;top:68px;right:14px;z-index:800;display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.96);border:1px solid rgba(30,111,255,.18);border-radius:20px;padding:6px 14px;
+  font-size:13px;color:#374151;box-shadow:0 4px 14px rgba(30,111,255,.12);backdrop-filter:blur(8px);
+  font-family:'PingFang SC','Microsoft YaHei',sans-serif;}
+.chem-userbar b{color:#1557d0;}
+.chem-userbar a{color:#ef4444;text-decoration:none;font-weight:600;cursor:pointer;}
+.chem-userbar a:hover{text-decoration:underline;}
+@media(max-width:640px){.chem-userbar{top:auto;bottom:12px;right:auto;left:12px;padding:5px 11px;font-size:12px;}}
+</style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen py-10 px-4">
+<div class="chem-gate" id="chemGate">
+  <div class="chem-gate-box">
+    <div class="chem-gate-ico">&#128274;</div>
+    <h2>贵州省普通高中学业水平合格性考试<br>化学科模拟测试系统</h2>
+    <p class="chem-gate-sub">请使用个人账号登录后开始答题</p>
+    <div class="chem-field">
+      <label>账号</label>
+      <input id="chemUser" type="text" placeholder="请输入账号（学号）" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="chem-field">
+      <label>密码</label>
+      <input id="chemPass" type="password" placeholder="请输入密码" autocomplete="off">
+    </div>
+    <div class="chem-err" id="chemErr"></div>
+    <button class="chem-login-btn" id="chemLoginBtn">登 录</button>
+    <p class="chem-gate-tip">账号由老师统一分配，忘记密码请联系老师qq:1186915838</p>
+  </div>
+</div>
+
+<div class="max-w-5xl mx-auto">
+  <div class="text-center mb-10">
+    <h1 class="text-4xl font-bold text-gray-800 mb-3">贵州省普通高中学业水平合格性考试</h1>
+    <h2 class="text-2xl text-blue-700 font-semibold mb-4">化学科模拟试题（共6套）</h2>
+    <p class="text-gray-600">依据：2019人教版 · 2025修订课标 · 选择题28题(84分) + 非选择题2题(16分) · 考试时长60分钟</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    <a href="化学学考模拟试题（1）-交互答题.html" class="card block bg-white rounded-xl p-6 shadow-md border-t-4 border-blue-500">
+      <div class="text-blue-500 text-5xl font-bold mb-3">01</div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">模拟试题（一）</h3>
+      <p class="text-gray-500 text-sm mb-3">元素推断 · NaOH溶液配制</p>
+      <span class="inline-block bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs">点击进入答题 →</span>
+    </a>
+    <a href="化学学考模拟试题（2）-交互答题.html" class="card block bg-white rounded-xl p-6 shadow-md border-t-4 border-green-500">
+      <div class="text-green-500 text-5xl font-bold mb-3">02</div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">模拟试题（二）</h3>
+      <p class="text-gray-500 text-sm mb-3">元素推断 · Cl₂实验室制取</p>
+      <span class="inline-block bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs">点击进入答题 →</span>
+    </a>
+    <a href="化学学考模拟试题（3）-交互答题.html" class="card block bg-white rounded-xl p-6 shadow-md border-t-4 border-orange-500">
+      <div class="text-orange-500 text-5xl font-bold mb-3">03</div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">模拟试题（三）</h3>
+      <p class="text-gray-500 text-sm mb-3">元素推断 · Fe与稀盐酸反应</p>
+      <span class="inline-block bg-orange-50 text-orange-700 px-3 py-1 rounded-full text-xs">点击进入答题 →</span>
+    </a>
+    <a href="化学学考模拟试题（4）-交互答题.html" class="card block bg-white rounded-xl p-6 shadow-md border-t-4 border-purple-500">
+      <div class="text-purple-500 text-5xl font-bold mb-3">04</div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">模拟试题（四）</h3>
+      <p class="text-gray-500 text-sm mb-3">元素推断 · SO₂性质实验</p>
+      <span class="inline-block bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-xs">点击进入答题 →</span>
+    </a>
+    <a href="化学学考模拟试题（5）-交互答题.html" class="card block bg-white rounded-xl p-6 shadow-md border-t-4 border-red-500">
+      <div class="text-red-500 text-5xl font-bold mb-3">05</div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">模拟试题（五）</h3>
+      <p class="text-gray-500 text-sm mb-3">元素推断 · Na与水反应</p>
+      <span class="inline-block bg-red-50 text-red-700 px-3 py-1 rounded-full text-xs">点击进入答题 →</span>
+    </a>
+    <a href="化学学考模拟试题（6）-交互答题.html" class="card block bg-white rounded-xl p-6 shadow-md border-t-4 border-teal-500">
+      <div class="text-teal-500 text-5xl font-bold mb-3">06</div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">模拟试题（六）</h3>
+      <p class="text-gray-500 text-sm mb-3">元素推断 · NH₃实验室制取</p>
+      <span class="inline-block bg-teal-50 text-teal-700 px-3 py-1 rounded-full text-xs">点击进入答题 →</span>
+    </a>
+  </div>
+
+  <div class="bg-white rounded-xl p-6 shadow-md">
+    <h3 class="text-lg font-bold text-gray-800 mb-3">📝 使用说明</h3>
+    <ul class="text-gray-600 space-y-2 text-sm">
+      <li>1. 每套卷为独立HTML文件，<b>双击即可在浏览器中打开</b>，无需联网（仅Tailwind样式CDN）。</li>
+      <li>2. 页面右上角有<b>60分钟倒计时</b>，最后5分钟变红提醒，可随时交卷。</li>
+      <li>3. 选择题点击选项作答；填空题在输入框内填写答案；右下角题号导航快速跳转。</li>
+      <li>4. 交卷后<b>即时判分</b>：正确题目标绿、错误标红，并显示<b>逐题解析</b>。</li>
+      <li>5. 点击"重新作答"可重置试卷再次练习。</li>
+      <li>6. 所有化学式/离子符号（如H₂O、SO₄²⁻、Na⁺、Fe³⁺、²H、N<sub>A</sub>）均使用正确上下标排版；实验题配有SVG示意图。</li>
+      <li>7. <b>登录说明</b>：打开本主页或任意一套试卷，需先用<b>账号和密码登录</b>，登录后才能使用答题、判分等全部功能；登录状态保留 12 小时，期间不需重复登录。</li>
+      <li>8. <b>批量增加账号</b>：用记事本编辑同目录下的 <b>accounts.js</b>（复制一行改账号、密码即可），或双击打开 <b>账号管理工具.html</b> 一次粘贴多行账号并生成新的 accounts.js。</li>
+    </ul>
+  </div>
+
+  <p class="text-center text-gray-400 text-xs mt-6">命题范围：必修第一册 + 必修第二册（人教版2019）｜ 满分100分 · 合格线一般为60分</p>
+</div>
+<script src="accounts.js"></script>
+<script>
+(function(){
+  "use strict";
+  var KEY = "chem_login_v2";
+  var TTL = 12 * 60 * 60 * 1000;   // 登录状态有效期：12 小时
+  var FALLBACK = [{ u:"admin", p:"admin888", name:"教师账号", cls:"" }];
+
+  /* 存储：优先 localStorage，其次 sessionStorage，最后内存 */
+  var storage = (function(){
+    function usable(s){ try{ s.setItem("__ct","1"); s.removeItem("__ct"); return true; }catch(e){ return false; } }
+    try{ if(usable(window.localStorage)) return window.localStorage; }catch(e){}
+    try{ if(usable(window.sessionStorage)) return window.sessionStorage; }catch(e){}
+    var mem = {};
+    return {
+      getItem:function(k){ return Object.prototype.hasOwnProperty.call(mem,k) ? mem[k] : null; },
+      setItem:function(k,v){ mem[k] = String(v); },
+      removeItem:function(k){ delete mem[k]; }
+    };
+  })();
+
+  function accounts(){
+    var list = window.CHEM_ACCOUNTS;
+    if(!list || !list.length) list = FALLBACK;
+    return list;
+  }
+  function find(u, p){
+    u = (u==null ? "" : String(u)).trim();
+    p = (p==null ? "" : String(p));
+    var list = accounts();
+    for(var i=0;i<list.length;i++){
+      var a = list[i] || {};
+      if(String(a.u).trim() === u && String(a.p) === p) return a;
+    }
+    return null;
+  }
+  function session(){
+    try{
+      var raw = storage.getItem(KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(!o || !o.u) return null;
+      if(Date.now() - (o.ts || 0) > TTL){ storage.removeItem(KEY); return null; }
+      return o;
+    }catch(e){ return null; }
+  }
+  function save(a){
+    try{ storage.setItem(KEY, JSON.stringify({ u:a.u, name:a.name||"", cls:a.cls||"", ts:Date.now() })); }catch(e){}
+  }
+  function esc(s){
+    return String(s==null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+    });
+  }
+
+  function userBar(u){
+    if(document.getElementById("chemUserBar")) return;
+    var bar = document.createElement("div");
+    bar.id = "chemUserBar";
+    bar.className = "chem-userbar";
+    bar.innerHTML = '<span>&#128100; <b>' + esc(u.name || u.u) + '</b>'
+      + (u.cls ? ' · ' + esc(u.cls) : '') + '</span>'
+      + '<a id="chemLogout">退出</a>';
+    document.body.appendChild(bar);
+    bar.querySelector("#chemLogout").addEventListener("click", function(){
+      if(window.confirm("确定要退出登录吗？")){
+        try{ storage.removeItem(KEY); }catch(e){}
+        window.location.reload();
+      }
+    });
+  }
+
+  function unlock(u){
+    var gate = document.getElementById("chemGate");
+    if(gate && gate.parentNode) gate.parentNode.removeChild(gate);
+    document.body.classList.remove("chem-locked");
+    if(u) userBar(u);
+  }
+
+  function init(){
+    var s = session();
+    if(s){ unlock(s); return; }
+
+    document.body.classList.add("chem-locked");
+    var uInput = document.getElementById("chemUser");
+    var pInput = document.getElementById("chemPass");
+    var err    = document.getElementById("chemErr");
+    var btn    = document.getElementById("chemLoginBtn");
+    if(!uInput || !btn){ document.body.classList.remove("chem-locked"); return; }
+
+    function doLogin(){
+      var a = find(uInput.value, pInput.value);
+      if(!a){
+        if(!String(uInput.value).trim()){ err.textContent = "请输入账号"; uInput.focus(); }
+        else if(!pInput.value){ err.textContent = "请输入密码"; pInput.focus(); }
+        else { err.textContent = "账号或密码错误，请重新输入"; pInput.value = ""; pInput.focus(); }
+        return;
+      }
+      err.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "登录中…";
+      save(a);
+      unlock(a);
+    }
+
+    btn.addEventListener("click", doLogin);
+    function enterKey(e){
+      var k = e.key || "";
+      if(k === "Enter" || e.keyCode === 13) doLogin();
+    }
+    pInput.addEventListener("keydown", enterKey);
+    uInput.addEventListener("keydown", function(e){
+      var k = e.key || "";
+      if(k === "Enter" || e.keyCode === 13) pInput.focus();
+    });
+    uInput.focus();
+  }
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
+</body>
+</html>

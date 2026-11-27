@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>账号管理工具 · 批量生成 accounts.js</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;padding:26px 16px 60px;font-family:'PingFang SC','Microsoft YaHei',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:linear-gradient(135deg,#eef3fb 0%,#f6f9ff 55%,#fdf6ed 100%);color:#1f2937;min-height:100vh;}
+  .wrap{max-width:920px;margin:0 auto;}
+  h1{font-size:22px;color:#1557d0;margin:0 0 8px;}
+  .sub{color:#6b7280;font-size:14px;margin:0 0 22px;line-height:1.7;}
+  .card{background:#fff;border-radius:16px;padding:22px 22px 20px;box-shadow:0 10px 30px rgba(30,111,255,.10);margin-bottom:18px;}
+  .card h2{font-size:16px;margin:0 0 12px;color:#1f2937;display:flex;align-items:center;gap:8px;}
+  .card h2 .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#1e6fff;color:#fff;
+    font-size:13px;align-items:center;justify-content:center;font-weight:700;}
+  textarea{width:100%;border:1.5px solid #dbe3f0;border-radius:10px;padding:12px 14px;font-size:14px;
+    font-family:'Consolas','Courier New',monospace;line-height:1.7;outline:none;resize:vertical;background:#f9fbff;color:#1f2937;}
+  textarea:focus{border-color:#1e6fff;background:#fff;box-shadow:0 0 0 3px rgba(30,111,255,.12);}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center;}
+  button{border:none;border-radius:9px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;
+    font-family:inherit;transition:.2s;}
+  .primary{background:linear-gradient(135deg,#1e6fff,#4b8cff);color:#fff;}
+  .primary:hover{filter:brightness(1.06);box-shadow:0 6px 16px rgba(30,111,255,.30);}
+  .ghost{background:#eef3ff;color:#1557d0;}
+  .ghost:hover{background:#e0ebff;}
+  .danger{background:#fee2e2;color:#b91c1c;}
+  .tip{font-size:12.5px;color:#6b7280;line-height:1.85;margin:10px 0 0;}
+  .tip code{background:#eef3ff;color:#1557d0;padding:1px 6px;border-radius:5px;font-size:12.5px;}
+  .stat{margin-top:12px;font-size:13.5px;font-weight:600;}
+  .stat.ok{color:#15803d;}
+  .stat.bad{color:#b91c1c;}
+  .stat.warn{color:#b45309;}
+  .hint{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;font-size:13px;color:#92400e;line-height:1.8;margin-top:14px;}
+  .file-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:#374151;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>账号管理工具 · 批量生成 <code style="font-size:16px;">accounts.js</code></h1>
+  <p class="sub">把学生的账号一次性粘贴进来，工具会生成账号文件。用它替换试卷文件夹里的 <b>accounts.js</b>，全部试卷即可用新账号登录。</p>
+
+  <div class="card">
+    <h2><span class="n">1</span>粘贴账号（每行一个学生）</h2>
+    <textarea id="input" rows="10" placeholder="每行一个账号，用空格 / 逗号 / 制表符分隔，顺序为：账号 密码 姓名 班级
+例如：
+student01 123456 张三 高三(1)班
+student02 123456 李四 高三(1)班
+20230105 123456 王五 高三(2)班
+（姓名、班级可以省略，只写“账号 密码”也可以）"></textarea>
+    <div class="row">
+      <button class="primary" id="btnGen">生成账号文件</button>
+      <button class="ghost" id="btnSample">填入示例</button>
+      <button class="ghost" id="btnClear">清空</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>（可选）在现有账号基础上追加</h2>
+    <div class="file-line">
+      <label class="ghost" style="display:inline-block;padding:9px 16px;border-radius:9px;cursor:pointer;font-weight:600;">
+        选择现有的 accounts.js
+        <input type="file" id="file" accept=".js,.txt" style="display:none;">
+      </label>
+      <span id="fileMsg">选择了文件后，会读出里面已有的账号，与你上面粘贴的合并、自动去重。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>生成结果</h2>
+    <div class="stat" id="stat">尚未生成。</div>
+    <textarea id="output" rows="14" readonly style="margin-top:10px;"></textarea>
+    <div class="row">
+      <button class="primary" id="btnCopy" disabled>复制内容</button>
+      <button class="ghost" id="btnDownload" disabled>下载 accounts.js</button>
+    </div>
+    <div class="hint">
+      <b>使用方法：</b><br>
+      1. 点「下载 accounts.js」，得到一个账号文件；<br>
+      2. 把它放进试卷文件夹（<b>与 index.html 同一层</b>），覆盖原来那个 <b>accounts.js</b>；<br>
+      3. 让学生打开 index.html，用各自的账号密码登录即可。<br>
+      提示：账号不能重复；密码请提醒学生妥善保管。
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var HEAD = [
+    "/* ================================================================",
+    " *  化学学考模拟题 · 账号库（本文件由「账号管理工具」生成）",
+    " * ----------------------------------------------------------------",
+    " *  新增账号：在下面的中括号里复制一行、改几个值即可：",
+    " *      { u: \"账号\", p: \"密码\", name: \"姓名\", cls: \"班级\" },",
+    " *  注意：每行末尾要有英文逗号，账号不能重复。",
+    " * ================================================================ */",
+    "window.CHEM_ACCOUNTS = ["
+  ].join("\n");
+
+  var imported = [];   // 从现有 accounts.js 读入的账号
+
+  function splitLine(line){
+    return line.split(/[\s,，、\t;；]+/).filter(function(x){ return x !== ""; });
+  }
+
+  function parseText(text){
+    var rows = [];
+    var lines = String(text).split(/\r?\n/);
+    for(var i=0;i<lines.length;i++){
+      var line = lines[i].replace(/^\s+|\s+$/g, "");
+      if(!line) continue;
+      if(line.indexOf("//") === 0) continue;
+      var p = splitLine(line);
+      if(!p.length) continue;
+      // 跳过形如 window.CHEM_ACCOUNTS = [ 的代码行
+      if(/window\.|CHEM_ACCOUNTS|^\s*[\[\]\{\}]/.test(line) && p.length < 2) continue;
+      if(p.length === 1){
+        rows.push({ u: p[0], p: "", name: "", cls: "" });
+      }else{
+        rows.push({ u: p[0], p: p[1], name: p[2] || "", cls: p[3] || "" });
+      }
+    }
+    return rows;
+  }
+
+  // 从 accounts.js 源码里提取 { u:"..", p:"..", name:"..", cls:".." }
+  function parseJs(text){
+    var out = [];
+    var re = /\{([^{}]*)\}/g, m;
+    while((m = re.exec(text)) !== null){
+      var body = m[1];
+      if(!/(^|[\s,])u\s*:/.test(body)) continue;
+      function grab(key){
+        var r = new RegExp(key + "\\s*:\\s*[\"']([^\"']*)[\"']");
+        var mm = body.match(r);
+        return mm ? mm[1] : "";
+      }
+      var u = grab("u");
+      if(!u) continue;
+      out.push({ u: u, p: grab("p"), name: grab("name"), cls: grab("cls") });
+    }
+    return out;
+  }
+
+  function dedupe(list){
+    var seen = {}, out = [], dup = [];
+    for(var i=0;i<list.length;i++){
+      var a = list[i];
+      var k = String(a.u).trim();
+      if(!k) continue;
+      if(seen[k]){ dup.push(k); continue; }
+      seen[k] = 1;
+      out.push({ u: k, p: String(a.p||""), name: String(a.name||""), cls: String(a.cls||"") });
+    }
+    return { list: out, dup: dup };
+  }
+
+  function quote(s){
+    return '"' + String(s==null?"":s).replace(/\\/g,"\\\\").replace(/"/g,'\\"') + '"';
+  }
+
+  function build(list){
+    var body = list.map(function(a){
+      return "  { u: " + quote(a.u) + ", p: " + quote(a.p)
+           + ", name: " + quote(a.name) + ", cls: " + quote(a.cls) + " },";
+    }).join("\n");
+    return HEAD + "\n" + (body ? body + "\n" : "") + "];\n";
+  }
+
+  function refresh(){
+    var typed = parseText($("input").value);
+    var all = imported.concat(typed);
+    var res = dedupe(all);
+    var noPass = res.list.filter(function(a){ return !a.p; }).map(function(a){ return a.u; });
+
+    var stat = $("stat");
+    if(!res.list.length){
+      stat.className = "stat";
+      stat.textContent = "尚未生成。";
+      $("output").value = "";
+      $("btnCopy").disabled = true;
+      $("btnDownload").disabled = true;
+      return;
+    }
+    var cls = "stat ok", msg = "共 " + res.list.length + " 个账号（已自动去重";
+    if(res.dup.length){ cls = "stat warn"; msg += "，忽略重复 " + res.dup.length + " 个：" + res.dup.join("、"); }
+    msg += "）";
+    if(noPass.length){ cls = "stat bad"; msg += "　⚠ " + noPass.length + " 个账号没填密码：" + noPass.join("、"); }
+    stat.className = cls;
+    stat.textContent = msg;
+
+    $("output").value = build(res.list);
+    $("btnCopy").disabled = false;
+    $("btnDownload").disabled = false;
+  }
+
+  $("input").addEventListener("input", refresh);
+  $("btnGen").addEventListener("click", refresh);
+
+  $("btnSample").addEventListener("click", function(){
+    $("input").value =
+      "student01 123456 张三 高三(1)班\n" +
+      "student02 123456 李四 高三(1)班\n" +
+      "student03 123456 王五 高三(2)班\n" +
+      "student04 123456 赵六 高三(2)班";
+    refresh();
+  });
+
+  $("btnClear").addEventListener("click", function(){
+    $("input").value = ""; imported = []; $("fileMsg").textContent =
+      "选择了文件后，会读出里面已有的账号，与你上面粘贴的合并、自动去重。";
+    refresh();
+  });
+
+  $("file").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0];
+    if(!f){ return; }
+    var r = new FileReader();
+    r.onload = function(){
+      var found = parseJs(String(r.result));
+      imported = found;
+      $("fileMsg").textContent = "已从「" + f.name + "」读取到 " + found.length + " 个账号，将与上方粘贴的内容合并去重。";
+      refresh();
+    };
+    r.readAsText(f, "utf-8");
+  });
+
+  $("btnCopy").addEventListener("click", function(){
+    var ta = $("output");
+    ta.removeAttribute("readonly");
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    ta.setAttribute("readonly","readonly");
+    if(ok){ this.textContent = "已复制 ✓"; }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(ta.value); this.textContent = "已复制 ✓"; }
+    else { this.textContent = "请手动全选复制"; }
+    var b = this;
+    setTimeout(function(){ b.textContent = "复制内容"; }, 1800);
+  });
+
+  $("btnDownload").addEventListener("click", function(){
+    var blob = new Blob([$("output").value], { type: "text/javascript;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "accounts.js";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
